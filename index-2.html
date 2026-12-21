@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3B82F6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="旅遊手冊" />
+  <title>旅遊手冊</title>
+  <link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%233B82F6'/%3E%3Cpath d='M36 32h56a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8z' fill='%23ffffff' opacity='0.95'/%3E%3Cpath d='M48 48h32M48 64h24M48 80h18' stroke='%233B82F6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%233B82F6'/%3E%3Cpath d='M36 32h56a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8z' fill='%23ffffff' opacity='0.95'/%3E%3Cpath d='M48 48h32M48 64h24M48 80h18' stroke='%233B82F6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #F7F9FB;
+      --surface: #FFFFFF;
+      --primary: #3B82F6;
+      --primary-hover: #2563EB;
+      --primary-soft: #EFF6FF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #EF4444;
+      --danger-soft: #FEF2F2;
+      --success: #10B981;
+      --success-soft: #ECFDF5;
+      --warning: #F59E0B;
+      --warning-soft: #FFFBEB;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 32px; }
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .brand-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* Desktop Tabs */
+    .tabs-desktop {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+      gap: 6px;
+    }
+    @media (min-width: 768px) {
+      .tabs-desktop { display: flex; }
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 16px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Mobile Bottom Nav */
+    .nav-mobile {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom, 6px);
+    }
+    @media (min-width: 768px) {
+      .nav-mobile { display: none; }
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+    .nav-item span.ico { font-size: 18px; line-height: 1.2; }
+    .nav-item.active { color: var(--primary); }
+
+    /* Container & Cards */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .section-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 19px; font-weight: 700; margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .btn:hover { background: #F8FAFC; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: #DBEAFE;
+      color: var(--primary);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #FECACA;
+      color: var(--danger);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #334155;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: #059669; }
+    .badge-amber { background: var(--warning-soft); color: #B45309; }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Timeline Days */
+    .day-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .day-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Map Embed */
+    .map-frame-wrap {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F1F5F9;
+    }
+    .map-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 220px;
+      border: 0;
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 12px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15,23,42,0.18);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width .25s ease;
+    }
+
+    /* Checklist */
+    .pack-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+    .pack-item.done { background: #F8FAFC; }
+    .pack-item.done .pack-text { text-decoration: line-through; color: var(--muted); }
+    .pack-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .pack-check { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+
+    /* Expense Summary */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .summary-box {
+      background: var(--primary-soft);
+      border: 1px solid #DBEAFE;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .summary-label { font-size: 12px; color: #1E40AF; font-weight: 600; }
+    .summary-value { font-size: 20px; font-weight: 800; color: #1D4ED8; margin-top: 4px; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 14px;
+      background: #F8FAFC;
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      z-index: 80;
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">旅</div>
+        <div>
+          <div class="brand-title" id="trip-title-display">旅遊手冊</div>
+          <div class="brand-sub" id="trip-meta-display">點擊「基本資訊」填寫地點與日期</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-pill"><span class="status-dot"></span><span id="save-status">已自動儲存</span></span>
+        <button class="btn btn-sm" onclick="enableNotifications()" id="notif-btn">🔔 開啟通知</button>
+        <button class="btn btn-sm" onclick="openTripInfoModal()">✏️ 基本資訊</button>
+        <button class="btn btn-primary btn-sm" onclick="openShareModal()">🔗 共編分享</button>
+      </div>
+    </div>
+    <nav class="tabs-desktop" aria-label="主要分頁">
+      <button class="tab-btn active" data-tab="stays" onclick="switchTab('stays')">🏨 住宿</button>
+      <button class="tab-btn" data-tab="itinerary" onclick="switchTab('itinerary')">🗓️ 每日行程</button>
+      <button class="tab-btn" data-tab="expenses" onclick="switchTab('expenses')">💰 記帳</button>
+      <button class="tab-btn" data-tab="packing" onclick="switchTab('packing')">🧳 行李準備</button>
+      <button class="tab-btn" data-tab="bus" onclick="switchTab('bus')">🚌 公車動態</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: 住宿 -->
+    <section id="tab-stays" class="tab-panel active">
+      <div class="section-top">
+        <div>
+          <h1 class="section-title">住宿資訊</h1>
+          <div class="muted">輸入飯店或民宿名稱／地點即可自動預覽 Google 地圖</div>
+        </div>
+        <button class="btn btn-primary" onclick="openStayModal(null)">＋ 新增住宿</button>
+      </div>
+      <div id="stays-list" class="grid-2"></div>
+    </section>
+
+    <!-- TAB 2: 每日行程 -->
+    <section id="tab-itinerary" class="tab-panel">
+      <div class="section-top">
+        <div>
+          <h1 class="section-title">每日行程</h1>
+          <div class="muted">支援 Google 地圖預覽、交通預估到達時間與雙軌行程提醒</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" onclick="addDay()">＋ 新增天數</button>
+          <button class="btn btn-primary" onclick="openItemModal(null)">＋ 新增行程</button>
+        </div>
+      </div>
+      <div id="days-timeline" class="day-scroll"></div>
+      <div id="day-meta-bar" class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <strong id="active-day-label">Day 1</strong>
+          <span class="muted" id="active-day-date" style="margin-left:8px;"></span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm" onclick="editActiveDay()">編輯日期／住宿</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteActiveDay()">刪除當天</button>
+        </div>
+      </div>
+      <div id="itinerary-list"></div>
+    </section>
+
+    <!-- TAB 3: 記帳 -->
+    <section id="tab-expenses" class="tab-panel">
+      <div class="section-top">
+        <div>
+          <h1 class="section-title">記帳</h1>
+          <div class="muted">新增每筆花費後自動依幣別加總</div>
+        </div>
+        <button class="btn btn-primary" onclick="openExpenseModal(null)">＋ 新增花費</button>
+      </div>
+      <div id="expense-summary" class="summary-grid"></div>
+      <div id="expense-categories" class="card" style="display:none;"></div>
+      <div id="expenses-list"></div>
+    </section>
+
+    <!-- TAB 4: 行李準備 -->
+    <section id="tab-packing" class="tab-panel">
+      <div class="section-top">
+        <div>
+          <h1 class="section-title">行李準備</h1>
+          <div class="muted">點擊下方常用項目即可快速加入，也可按「其他（自填）」自由新增</div>
+        </div>
+        <button class="btn btn-primary" onclick="openPackModal(null)">＋ 其他（自填）</button>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+          <span>打包進度</span>
+          <span id="pack-progress-text">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-track"><div id="pack-progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px;">快速加入常用行李</div>
+        <div id="quick-pack-container"></div>
+      </div>
+      <div id="packing-list"></div>
+    </section>
+
+    <!-- TAB 5: 公車動態 -->
+    <section id="tab-bus" class="tab-panel">
+      <div class="section-top">
+        <div>
+          <h1 class="section-title">全台公車即時動態與地點</h1>
+          <div class="muted">輸入路線編號或站牌／地點，一鍵開啟即時動態與地圖</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">公車路線編號（選填）</label>
+            <input id="bus-route-input" class="form-control" placeholder="例如：2、88、紅幹線、307" oninput="updateBusPreview()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">站牌或大概地點（選填）</label>
+            <input id="bus-place-input" class="form-control" placeholder="例如：台南火車站、赤崁樓" oninput="updateBusPreview()" />
+          </div>
+        </div>
+        <div class="actions-row">
+          <a id="bus-gmap-link" class="btn btn-primary" target="_blank" rel="noopener">🗺️ 在 Google Maps 查看公車／站牌</a>
+          <a href="https://www.taiwanbus.tw/eBUSPage/Default.aspx?lan=C" target="_blank" rel="noopener" class="btn btn-soft">🚌 公路客運 iBus 即時動態</a>
+          <a href="https://pda.5284.gov.taipei/MQS/index.html" target="_blank" rel="noopener" class="btn">大台北公車動態</a>
+        </div>
+        <div class="map-frame-wrap" id="bus-map-wrap">
+          <iframe id="bus-map-iframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%E5%8F%B0%E7%81%A3%20%E5%85%AC%E8%BB%8A%E7%AB%99&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="nav-mobile" aria-label="手機導覽列">
+    <button class="nav-item active" data-tab="stays" onclick="switchTab('stays')"><span class="ico">🏨</span><span>住宿</span></button>
+    <button class="nav-item" data-tab="itinerary" onclick="switchTab('itinerary')"><span class="ico">🗓️</span><span>行程</span></button>
+    <button class="nav-item" data-tab="expenses" onclick="switchTab('expenses')"><span class="ico">💰</span><span>記帳</span></button>
+    <button class="nav-item" data-tab="packing" onclick="switchTab('packing')"><span class="ico">🧳</span><span>行李</span></button>
+    <button class="nav-item" data-tab="bus" onclick="switchTab('bus')"><span class="ico">🚌</span><span>公車</span></button>
+  </nav>
+
+  <!-- MODAL: 基本旅遊資訊 -->
+  <div id="modal-trip" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">基本旅遊資訊</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-trip')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">手冊標題 / 旅遊地點</label>
+        <input id="trip-location" class="form-control" placeholder="例如：台南兩天一夜 / 京都自由行" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">旅遊日期</label>
+          <input id="trip-dates" class="form-control" placeholder="例如：2027/01/20 - 01/23" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">旅遊人數</label>
+          <input id="trip-people" class="form-control" placeholder="例如：2 人" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">其他旅遊資訊 / 備註</label>
+        <textarea id="trip-notes" class="form-control" rows="3" placeholder="可填寫旅伴暱稱、集合地點或緊急聯絡電話"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-trip')">取消</button>
+        <button class="btn btn-primary" onclick="saveTripInfo()">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 住宿編輯 -->
+  <div id="modal-stay" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="stay-modal-title">編輯住宿</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-stay')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">飯店 / 民宿名稱（輸入後可自動預覽地圖）</label>
+        <input id="stay-name" class="form-control" placeholder="留白或輸入飯店／民宿名稱" oninput="debouncedStayPreview()" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">地址或大概地點</label>
+        <input id="stay-address" class="form-control" placeholder="例如：台南市中西區..." oninput="debouncedStayPreview()" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Check-in 時間</label>
+          <input id="stay-checkin" class="form-control" placeholder="例如：15:00" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Check-out 時間</label>
+          <input id="stay-checkout" class="form-control" placeholder="例如：11:00" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Google Maps 專屬網址（選填）</label>
+        <input id="stay-mapurl" class="form-control" placeholder="https://maps.app.goo.gl/..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">備註（訂房編號、早餐等）</label>
+        <textarea id="stay-notes" class="form-control" rows="2"></textarea>
+      </div>
+      <div id="stay-map-preview-wrap" class="map-frame-wrap" style="display:none;">
+        <iframe id="stay-map-preview" loading="lazy"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-stay')">取消</button>
+        <button class="btn btn-primary" onclick="saveStay()">儲存住宿</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 行程項目編輯 -->
+  <div id="modal-item" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="item-modal-title">新增行程</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-item')">✕</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">時間</label>
+          <input id="item-time" type="time" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">預計停留時間</label>
+          <input id="item-duration" class="form-control" placeholder="例如：2 小時" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">景點 / 活動名稱</label>
+        <input id="item-title" class="form-control" placeholder="例如：清水寺" oninput="debouncedItemPreview()" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">交通方式</label>
+          <select id="item-transport" class="form-control">
+            <option value="">未選擇</option>
+            <option value="步行">步行</option>
+            <option value="公車">公車</option>
+            <option value="巴士">巴士</option>
+            <option value="地鐵">地鐵</option>
+            <option value="高鐵/台鐵">高鐵/台鐵</option>
+            <option value="計程車">計程車</option>
+            <option value="騎車/YouBike">騎車/YouBike</option>
+            <option value="自駕">自駕</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">預估交通／到達時間</label>
+          <input id="item-eta" class="form-control" placeholder="例如：14:25 到達 / 約 25 分鐘" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">公車路線或地點提示（選填）</label>
+        <input id="item-bus-route" class="form-control" placeholder="例如：88 路、紅幹線" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Google Maps 網址（選填）</label>
+        <input id="item-mapurl" class="form-control" placeholder="留空會依景點名稱自動搜尋" />
+      </div>
+      <div class="form-group">
+        <label class="checkbox-row">
+          <input id="item-remind" type="checkbox" style="width:18px;height:18px;accent-color:var(--primary);" />
+          <span><strong>開啟行程提醒</strong>（開著網頁時通知＋彈出卡片）</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label class="form-label">提前提醒時間</label>
+        <select id="item-remind-mins" class="form-control">
+          <option value="0">準點提醒</option>
+          <option value="10" selected>前 10 分鐘提醒</option>
+          <option value="30">前 30 分鐘提醒</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">備註</label>
+        <textarea id="item-notes" class="form-control" rows="2"></textarea>
+      </div>
+      <div id="item-map-preview-wrap" class="map-frame-wrap" style="display:none;">
+        <iframe id="item-map-preview" loading="lazy"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-item')">取消</button>
+        <button class="btn btn-primary" onclick="saveItem()">儲存行程</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 編輯天數資訊 -->
+  <div id="modal-day" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">編輯當天資訊</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-day')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">標籤名稱</label>
+        <input id="day-label-input" class="form-control" placeholder="例如：Day 1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">日期（用於行程提醒與行事曆）</label>
+        <input id="day-date-input" type="date" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">當日住宿（直接選「住宿」分頁已填好的飯店）</label>
+        <select id="day-stay-input" class="form-control">
+          <option value="">不指定／留空</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-day')">取消</button>
+        <button class="btn btn-primary" onclick="saveDayMeta()">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 記帳編輯 -->
+  <div id="modal-expense" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="expense-modal-title">新增花費</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-expense')">✕</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">日期</label>
+          <input id="exp-date" type="date" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">分類</label>
+          <input id="exp-category" list="exp-cats" class="form-control" placeholder="餐飲／住宿／門票..." />
+          <datalist id="exp-cats">
+            <option value="餐飲"></option>
+            <option value="住宿"></option>
+            <option value="交通"></option>
+            <option value="門票"></option>
+            <option value="伴手禮"></option>
+            <option value="購物"></option>
+          </datalist>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">項目名稱</label>
+        <input id="exp-title" class="form-control" placeholder="例如：午餐拉麵、門票" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">金額</label>
+          <input id="exp-amount" type="number" step="0.01" class="form-control" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">幣別</label>
+          <input id="exp-currency" list="currency-list" class="form-control" value="TWD" />
+          <datalist id="currency-list">
+            <option value="TWD"></option>
+            <option value="JPY"></option>
+            <option value="USD"></option>
+            <option value="KRW"></option>
+            <option value="EUR"></option>
+          </datalist>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">誰付款</label>
+        <input id="exp-payer" class="form-control" placeholder="輸入付款人姓名或暱稱" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-expense')">取消</button>
+        <button class="btn btn-primary" onclick="saveExpense()">儲存花費</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 行李編輯 -->
+  <div id="modal-pack" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="pack-modal-title">新增行李項目</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-pack')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">項目名稱</label>
+        <input id="pack-text" class="form-control" placeholder="例如：充電器、雨傘、證件" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">分類（選填）</label>
+        <input id="pack-cat" class="form-control" placeholder="例如：衣物、3C、證件" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-pack')">取消</button>
+        <button class="btn btn-primary" onclick="savePackItem()">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 共編分享與備份 -->
+  <div id="modal-share" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">旅伴共編分享與備份</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-share')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">1. 複製同步代碼給旅伴</label>
+        <textarea id="sync-code-export" class="form-control" rows="3" readonly></textarea>
+        <div class="actions-row">
+          <button class="btn btn-primary btn-sm" onclick="copySyncCode()">📋 複製同步代碼</button>
+          <button class="btn btn-sm" onclick="downloadBackupJSON()">💾 下載 JSON 備份</button>
+        </div>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+      <div class="form-group">
+        <label class="form-label">2. 貼上旅伴傳來的同步代碼（覆蓋更新目前內容）</label>
+        <textarea id="sync-code-import" class="form-control" rows="3" placeholder="在此貼上同步代碼"></textarea>
+        <div class="actions-row">
+          <button class="btn btn-soft btn-sm" onclick="importSyncCode()">匯入代碼</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            📂 還原 JSON 備份
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-share')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 行程提醒彈出卡片 -->
+  <div id="modal-reminder" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">旅遊手冊</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-reminder')">✕</button>
+      </div>
+      <div id="reminder-header-text" style="font-size:17px;font-weight:800;color:var(--primary);margin-bottom:8px;"></div>
+      <div id="reminder-body-text" style="font-size:15px;line-height:1.6;margin-bottom:14px;"></div>
+      <div id="reminder-actions" class="actions-row"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal('modal-reminder')">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'travel_handbook_pwa_v1';
+    const FIRED_KEY = 'travel_handbook_fired_reminders_v1';
+
+    function uid() {
+      return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+
+    function createBlankState() {
+      return {
+        trip: { location: '', dates: '', people: '', notes: '' },
+        stays: [
+          { id: uid(), name: '', address: '', checkin: '', checkout: '', mapUrl: '', notes: '' },
+          { id: uid(), name: '', address: '', checkin: '', checkout: '', mapUrl: '', notes: '' }
+        ],
+        days: [
+          { id: uid(), label: 'Day 1', date: '', stay: '', items: [] }
+        ],
+        expenses: [],
+        packing: []
+      };
+    }
+
+    let state = createBlankState();
+    let activeDayId = null;
+    let editingStayId = null;
+    let editingItemId = null;
+    let editingExpenseId = null;
+    let editingPackId = null;
+    let stayPreviewTimer = null;
+    let itemPreviewTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(createBlankState(), parsed);
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage load skipped:', e);
+      }
+      if (!state.days || state.days.length === 0) {
+        state.days = [{ id: uid(), label: 'Day 1', date: '', stay: '', items: [] }];
+      }
+      activeDayId = state.days[0].id;
+    }
+
+    function saveState(msg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById('save-status');
+        if (el) el.textContent = msg || '已自動儲存';
+      } catch (e) {
+        console.warn('localStorage save failed:', e);
+      }
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[s]));
+    }
+
+    function mapSearchUrl(query, customUrl) {
+      if (customUrl && /^https?:\/\//i.test(customUrl.trim())) return customUrl.trim();
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || '');
+    }
+
+    function mapEmbedUrl(query) {
+      return 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&t=&z=15&ie=UTF8&iwloc=&output=embed';
+    }
+
+    /* Tabs */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('tab-' + tabId);
+      if (panel) panel.classList.add('active');
+      document.querySelectorAll('.tab-btn, .nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+    }
+
+    /* Modals */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    /* Trip Info */
+    function renderTripHeader() {
+      const title = state.trip.location ? state.trip.location : '旅遊手冊';
+      document.getElementById('trip-title-display').textContent = title;
+      const parts = [];
+      if (state.trip.dates) parts.push(state.trip.dates);
+      if (state.trip.people) parts.push(state.trip.people);
+      document.getElementById('trip-meta-display').textContent = parts.length ? parts.join('｜') : '點擊「基本資訊」填寫地點與日期';
+    }
+
+    function openTripInfoModal() {
+      document.getElementById('trip-location').value = state.trip.location || '';
+      document.getElementById('trip-dates').value = state.trip.dates || '';
+      document.getElementById('trip-people').value = state.trip.people || '';
+      document.getElementById('trip-notes').value = state.trip.notes || '';
+      openModal('modal-trip');
+    }
+
+    function saveTripInfo() {
+      state.trip.location = document.getElementById('trip-location').value.trim();
+      state.trip.dates = document.getElementById('trip-dates').value.trim();
+      state.trip.people = document.getElementById('trip-people').value.trim();
+      state.trip.notes = document.getElementById('trip-notes').value.trim();
+      saveState();
+      renderTripHeader();
+      closeModal('modal-trip');
+      showToast('已更新基本旅遊資訊');
+    }
+
+    /* Stays */
+    function renderStays() {
+      const wrap = document.getElementById('stays-list');
+      if (!state.stays.length) {
+        wrap.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">尚未新增住宿，點擊右上角「新增住宿」開始填寫。</div>';
+        return;
+      }
+      wrap.innerHTML = state.stays.map((s, idx) => {
+        const query = [s.name, s.address].filter(Boolean).join(' ');
+        const hasMap = Boolean(query || s.mapUrl);
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">${s.name ? esc(s.name) : `住宿 ${idx + 1}（尚未填寫）`}</h3>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm" onclick="openStayModal('${s.id}')">編輯</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteStay('${s.id}')">刪除</button>
+              </div>
+            </div>
+            <div class="muted" style="line-height:1.7;">
+              <div><strong>地址：</strong>${s.address ? esc(s.address) : '—'}</div>
+              <div><strong>Check-in：</strong>${s.checkin ? esc(s.checkin) : '—'}　<strong>Check-out：</strong>${s.checkout ? esc(s.checkout) : '—'}</div>
+              ${s.notes ? `<div><strong>備註：</strong>${esc(s.notes)}</div>` : ''}
+            </div>
+            ${hasMap ? `
+              <div class="actions-row">
+                <a class="btn btn-soft btn-sm" target="_blank" rel="noopener" href="${esc(mapSearchUrl(query, s.mapUrl))}">🗺️ 在 Google Maps 開啟</a>
+                <button class="btn btn-sm" onclick="toggleStayMap('stay-map-${s.id}')">📍 預覽／收合地圖</button>
+              </div>
+              <div class="map-frame-wrap" id="stay-map-${s.id}" style="display:${idx === 0 && query ? 'block' : 'none'};">
+                ${query ? `<iframe loading="lazy" src="${esc(mapEmbedUrl(query))}"></iframe>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStayMap(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function openStayModal(id) {
+      editingStayId = id;
+      const s = id ? state.stays.find(x => x.id === id) : { name:'', address:'', checkin:'', checkout:'', mapUrl:'', notes:'' };
+      document.getElementById('stay-modal-title').textContent = id ? '編輯住宿' : '新增住宿';
+      document.getElementById('stay-name').value = s.name || '';
+      document.getElementById('stay-address').value = s.address || '';
+      document.getElementById('stay-checkin').value = s.checkin || '';
+      document.getElementById('stay-checkout').value = s.checkout || '';
+      document.getElementById('stay-mapurl').value = s.mapUrl || '';
+      document.getElementById('stay-notes').value = s.notes || '';
+      updateStayPreview();
+      openModal('modal-stay');
+    }
+
+    function debouncedStayPreview() {
+      clearTimeout(stayPreviewTimer);
+      stayPreviewTimer = setTimeout(updateStayPreview, 500);
+    }
+
+    function updateStayPreview() {
+      const q = [document.getElementById('stay-name').value.trim(), document.getElementById('stay-address').value.trim()].filter(Boolean).join(' ');
+      const wrap = document.getElementById('stay-map-preview-wrap');
+      const iframe = document.getElementById('stay-map-preview');
+      if (q) {
+        wrap.style.display = 'block';
+        iframe.src = mapEmbedUrl(q);
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+
+    function saveStay() {
+      const data = {
+        name: document.getElementById('stay-name').value.trim(),
+        address: document.getElementById('stay-address').value.trim(),
+        checkin: document.getElementById('stay-checkin').value.trim(),
+        checkout: document.getElementById('stay-checkout').value.trim(),
+        mapUrl: document.getElementById('stay-mapurl').value.trim(),
+        notes: document.getElementById('stay-notes').value.trim()
+      };
+      if (editingStayId) {
+        const idx = state.stays.findIndex(x => x.id === editingStayId);
+        if (idx >= 0) state.stays[idx] = { ...state.stays[idx], ...data };
+      } else {
+        state.stays.push({ id: uid(), ...data });
+      }
+      saveState();
+      renderStays();
+      closeModal('modal-stay');
+      showToast('已儲存住宿資訊');
+    }
+
+    function deleteStay(id) {
+      if (!confirm('確定要刪除此住宿卡片嗎？')) return;
+      state.stays = state.stays.filter(x => x.id !== id);
+      saveState();
+      renderStays();
+    }
+
+    /* Itinerary */
+    function getActiveDay() {
+      return state.days.find(d => d.id === activeDayId) || state.days[0];
+    }
+
+    function renderItinerary() {
+      const timeline = document.getElementById('days-timeline');
+      timeline.innerHTML = state.days.map(d => `
+        <button class="day-pill ${d.id === activeDayId ? 'active' : ''}" onclick="selectDay('${d.id}')">
+          ${esc(d.label)}${d.date ? ` · ${esc(d.date.slice(5))}` : ''}
+        </button>
+      `).join('');
+
+      const day = getActiveDay();
+      if (!day) return;
+      document.getElementById('active-day-label').textContent = day.label;
+      document.getElementById('active-day-date').textContent = [day.date || '未設定日期', day.stay ? `住宿：${day.stay}` : ''].filter(Boolean).join('｜');
+
+      const list = document.getElementById('itinerary-list');
+      if (!day.items || !day.items.length) {
+        list.innerHTML = '<div class="empty-state">這一天目前是空白的，點擊右上角「＋ 新增行程」開始安排吧！</div>';
+        return;
+      }
+      const sorted = [...day.items].sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+      list.innerHTML = sorted.map(it => {
+        const isBus = /公車|巴士/.test(it.transport || '');
+        const mapHref = mapSearchUrl(it.title, it.mapUrl);
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-blue">${it.time ? esc(it.time) : '未定時間'}</span>
+                <strong style="font-size:16px;">${it.title ? esc(it.title) : '未命名行程'}</strong>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm" onclick="openItemModal('${it.id}')">編輯</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteItem('${it.id}')">刪除</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              ${it.duration ? `<span class="badge">⏱ 停留 ${esc(it.duration)}</span>` : ''}
+              ${it.transport ? `<span class="badge badge-green">🚦 ${esc(it.transport)}</span>` : ''}
+              ${it.eta ? `<span class="badge badge-amber">預估到達：${esc(it.eta)}</span>` : ''}
+              ${it.remind ? `<span class="badge badge-blue">🔔 提醒：${it.remindMins == 0 ? '準點' : `前 ${it.remindMins} 分鐘`}</span>` : ''}
+            </div>
+            ${it.notes ? `<div class="muted" style="margin-top:4px;">${esc(it.notes)}</div>` : ''}
+            <div class="actions-row">
+              ${(it.title || it.mapUrl) ? `<a class="btn btn-soft btn-sm" target="_blank" rel="noopener" href="${esc(mapHref)}">🗺️ Google Maps</a>` : ''}
+              ${isBus ? `<button class="btn btn-sm" onclick="jumpToBus('${esc(it.busRoute || '')}','${esc(it.title || '')}')">🚌 公車即時動態</button>` : ''}
+              <a class="btn btn-sm" target="_blank" rel="noopener" href="${esc(buildGoogleCalUrl(day, it))}">📅 Google 日曆</a>
+              <button class="btn btn-sm" onclick="downloadICS('${day.id}','${it.id}')"> Apple 行事曆 (.ics)</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectDay(id) {
+      activeDayId = id;
+      renderItinerary();
+    }
+
+    function addDay() {
+      const nextNum = state.days.length + 1;
+      const newDay = { id: uid(), label: `Day ${nextNum}`, date: '', stay: '', items: [] };
+      state.days.push(newDay);
+      activeDayId = newDay.id;
+      saveState();
+      renderItinerary();
+      showToast(`已新增 ${newDay.label}`);
+    }
+
+    function editActiveDay() {
+      const day = getActiveDay();
+      document.getElementById('day-label-input').value = day.label || '';
+      document.getElementById('day-date-input').value = day.date || '';
+      const sel = document.getElementById('day-stay-input');
+      const stayNames = (state.stays || []).map(s => s.name && s.name.trim()).filter(Boolean);
+      const uniqueNames = [...new Set(stayNames)];
+      sel.innerHTML = '<option value="">不指定／留空</option>' +
+        uniqueNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      if (day.stay && !uniqueNames.includes(day.stay)) {
+        const opt = document.createElement('option');
+        opt.value = day.stay;
+        opt.textContent = day.stay;
+        sel.appendChild(opt);
+      }
+      sel.value = day.stay || '';
+      openModal('modal-day');
+    }
+
+    function saveDayMeta() {
+      const day = getActiveDay();
+      day.label = document.getElementById('day-label-input').value.trim() || day.label;
+      day.date = document.getElementById('day-date-input').value;
+      day.stay = document.getElementById('day-stay-input').value.trim();
+      saveState();
+      renderItinerary();
+      closeModal('modal-day');
+    }
+
+    function deleteActiveDay() {
+      if (state.days.length <= 1) {
+        alert('至少需保留一天行程');
+        return;
+      }
+      if (!confirm('確定要刪除這一天及所有當天行程嗎？')) return;
+      state.days = state.days.filter(d => d.id !== activeDayId);
+      activeDayId = state.days[0].id;
+      saveState();
+      renderItinerary();
+    }
+
+    function openItemModal(id) {
+      editingItemId = id;
+      const day = getActiveDay();
+      const it = id ? day.items.find(x => x.id === id) : {
+        time:'', duration:'', title:'', transport:'', eta:'', busRoute:'', mapUrl:'', remind:false, remindMins:10, notes:''
+      };
+      document.getElementById('item-modal-title').textContent = id ? '編輯行程' : '新增行程';
+      document.getElementById('item-time').value = it.time || '';
+      document.getElementById('item-duration').value = it.duration || '';
+      document.getElementById('item-title').value = it.title || '';
+      document.getElementById('item-transport').value = it.transport || '';
+      document.getElementById('item-eta').value = it.eta || '';
+      document.getElementById('item-bus-route').value = it.busRoute || '';
+      document.getElementById('item-mapurl').value = it.mapUrl || '';
+      document.getElementById('item-remind').checked = Boolean(it.remind);
+      document.getElementById('item-remind-mins').value = String(it.remindMins ?? 10);
+      document.getElementById('item-notes').value = it.notes || '';
+      updateItemPreview();
+      openModal('modal-item');
+    }
+
+    function debouncedItemPreview() {
+      clearTimeout(itemPreviewTimer);
+      itemPreviewTimer = setTimeout(updateItemPreview, 500);
+    }
+
+    function updateItemPreview() {
+      const q = document.getElementById('item-title').value.trim();
+      const wrap = document.getElementById('item-map-preview-wrap');
+      const iframe = document.getElementById('item-map-preview');
+      if (q) {
+        wrap.style.display = 'block';
+        iframe.src = mapEmbedUrl(q);
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+
+    function saveItem() {
+      const day = getActiveDay();
+      const data = {
+        time: document.getElementById('item-time').value,
+        duration: document.getElementById('item-duration').value.trim(),
+        title: document.getElementById('item-title').value.trim(),
+        transport: document.getElementById('item-transport').value,
+        eta: document.getElementById('item-eta').value.trim(),
+        busRoute: document.getElementById('item-bus-route').value.trim(),
+        mapUrl: document.getElementById('item-mapurl').value.trim(),
+        remind: document.getElementById('item-remind').checked,
+        remindMins: parseInt(document.getElementById('item-remind-mins').value, 10) || 0,
+        notes: document.getElementById('item-notes').value.trim()
+      };
+      if (editingItemId) {
+        const idx = day.items.findIndex(x => x.id === editingItemId);
+        if (idx >= 0) day.items[idx] = { ...day.items[idx], ...data };
+      } else {
+        day.items.push({ id: uid(), ...data });
+      }
+      saveState();
+      renderItinerary();
+      closeModal('modal-item');
+      showToast('已儲存行程');
+    }
+
+    function deleteItem(id) {
+      if (!confirm('確定要刪除此行程嗎？')) return;
+      const day = getActiveDay();
+      day.items = day.items.filter(x => x.id !== id);
+      saveState();
+      renderItinerary();
+    }
+
+    /* Calendar Export */
+    function formatReminderText(it) {
+      const header = it.remindMins > 0 ? `⏰ 行程提醒：${it.remindMins} 分鐘後出發` : `⏰ 行程提醒：現在出發`;
+      let line = `${it.time || ''} ${it.title || '未命名行程'}`.trim();
+      if (it.duration) line += `（預計停留 ${it.duration}）`;
+      if (it.transport) {
+        line += `｜交通：${it.transport}`;
+        if (it.eta) line += `（預估到達：${it.eta}）`;
+      } else if (it.eta) {
+        line += `（預估到達：${it.eta}）`;
+      }
+      return { header, body: line };
+    }
+
+    function buildGoogleCalUrl(day, it) {
+      const d = (day.date || new Date().toISOString().slice(0,10)).replace(/-/g, '');
+      const t = (it.time || '09:00').replace(':', '');
+      const start = `${d}T${t}00`;
+      const endH = String((parseInt(t.slice(0,2), 10) + 1) % 24).padStart(2, '0');
+      const end = `${d}T${endH}${t.slice(2,4)}00`;
+      const txt = formatReminderText(it);
+      const details = `${txt.body}\nGoogle Maps：${mapSearchUrl(it.title, it.mapUrl)}${it.notes ? '\n備註：' + it.notes : ''}`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(it.title || '旅遊行程')}&dates=${start}/${end}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(it.title || '')}`;
+    }
+
+    function downloadICS(dayId, itemId) {
+      const day = state.days.find(d => d.id === dayId);
+      if (!day) return;
+      const it = day.items.find(x => x.id === itemId);
+      if (!it) return;
+      const d = (day.date || new Date().toISOString().slice(0,10)).replace(/-/g, '');
+      const t = (it.time || '09:00').replace(':', '');
+      const start = `${d}T${t}00`;
+      const endH = String((parseInt(t.slice(0,2), 10) + 1) % 24).padStart(2, '0');
+      const end = `${d}T${endH}${t.slice(2,4)}00`;
+      const txt = formatReminderText(it);
+      const alarm = it.remindMins > 0 ? `-PT${it.remindMins}M` : 'PT0M';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//TravelHandbook//PWA//ZH',
+        'BEGIN:VEVENT',
+        `UID:${it.id}@travelhandbook`,
+        `DTSTAMP:${start}`,
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `SUMMARY:${(it.title || '旅遊行程').replace(/[,;]/g, ' ')}`,
+        `DESCRIPTION:${txt.body.replace(/\n/g, '\\n')}`,
+        `LOCATION:${(it.title || '').replace(/[,;]/g, ' ')}`,
+        'BEGIN:VALARM',
+        `TRIGGER:${alarm}`,
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${txt.header}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${it.title || 'travel-event'}.ics`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    /* Bus */
+    function updateBusPreview() {
+      const route = document.getElementById('bus-route-input').value.trim();
+      const place = document.getElementById('bus-place-input').value.trim();
+      const q = [place, route ? `公車 ${route}` : '公車站'].filter(Boolean).join(' ');
+      document.getElementById('bus-gmap-link').href = mapSearchUrl(q);
+      document.getElementById('bus-map-iframe').src = mapEmbedUrl(q);
+    }
+
+    function jumpToBus(route, place) {
+      document.getElementById('bus-route-input').value = route;
+      document.getElementById('bus-place-input').value = place;
+      updateBusPreview();
+      switchTab('bus');
+    }
+
+    /* Expenses */
+    function renderExpenses() {
+      const totals = {};
+      const byCat = {};
+      state.expenses.forEach(e => {
+        const cur = (e.currency || 'TWD').toUpperCase();
+        const amt = Number(e.amount) || 0;
+        totals[cur] = (totals[cur] || 0) + amt;
+        const cat = e.category || '未分類';
+        byCat[cat] = byCat[cat] || {};
+        byCat[cat][cur] = (byCat[cat][cur] || 0) + amt;
+      });
+
+      const sumWrap = document.getElementById('expense-summary');
+      const curKeys = Object.keys(totals);
+      sumWrap.innerHTML = curKeys.length
+        ? curKeys.map(c => `<div class="summary-box"><div class="summary-label">${esc(c)} 總花費</div><div class="summary-value">${totals[c].toLocaleString()}</div></div>`).join('')
+        : '<div class="summary-box"><div class="summary-label">總花費</div><div class="summary-value">0</div></div>';
+
+      const catCard = document.getElementById('expense-categories');
+      const catKeys = Object.keys(byCat);
+      if (catKeys.length) {
+        catCard.style.display = 'block';
+        catCard.innerHTML = '<div style="font-size:13px;font-weight:700;margin-bottom:8px;">分類小計</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          catKeys.map(cat => {
+            const detail = Object.entries(byCat[cat]).map(([c, v]) => `${c} ${v.toLocaleString()}`).join(' / ');
+            return `<span class="badge">${esc(cat)}：${esc(detail)}</span>`;
+          }).join('') + '</div>';
+      } else {
+        catCard.style.display = 'none';
+      }
+
+      const list = document.getElementById('expenses-list');
+      if (!state.expenses.length) {
+        list.innerHTML = '<div class="empty-state">尚未新增任何花費，點擊右上角「＋ 新增花費」開始記帳。</div>';
+        return;
+      }
+      list.innerHTML = state.expenses.map(e => `
+        <div class="card" style="padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <strong>${esc(e.title || '未命名項目')}</strong>
+              <div class="muted">${esc(e.date || '無日期')}｜${esc(e.category || '未分類')}${e.payer ? `｜付款：${esc(e.payer)}` : ''}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="font-size:16px;color:var(--primary);">${esc((e.currency || 'TWD').toUpperCase())} ${(Number(e.amount)||0).toLocaleString()}</strong>
+              <button class="btn btn-sm" onclick="openExpenseModal('${e.id}')">編輯</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteExpense('${e.id}')">刪除</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openExpenseModal(id) {
+      editingExpenseId = id;
+      const e = id ? state.expenses.find(x => x.id === id) : { date:'', category:'', title:'', amount:'', currency:'TWD', payer:'' };
+      document.getElementById('expense-modal-title').textContent = id ? '編輯花費' : '新增花費';
+      document.getElementById('exp-date').value = e.date || '';
+      document.getElementById('exp-category').value = e.category || '';
+      document.getElementById('exp-title').value = e.title || '';
+      document.getElementById('exp-amount').value = e.amount || '';
+      document.getElementById('exp-currency').value = e.currency || 'TWD';
+      document.getElementById('exp-payer').value = e.payer || '';
+      openModal('modal-expense');
+    }
+
+    function saveExpense() {
+      const data = {
+        date: document.getElementById('exp-date').value,
+        category: document.getElementById('exp-category').value.trim(),
+        title: document.getElementById('exp-title').value.trim(),
+        amount: parseFloat(document.getElementById('exp-amount').value) || 0,
+        currency: (document.getElementById('exp-currency').value.trim() || 'TWD').toUpperCase(),
+        payer: document.getElementById('exp-payer').value.trim()
+      };
+      if (editingExpenseId) {
+        const idx = state.expenses.findIndex(x => x.id === editingExpenseId);
+        if (idx >= 0) state.expenses[idx] = { ...state.expenses[idx], ...data };
+      } else {
+        state.expenses.unshift({ id: uid(), ...data });
+      }
+      saveState();
+      renderExpenses();
+      closeModal('modal-expense');
+      showToast('已儲存花費紀錄');
+    }
+
+    function deleteExpense(id) {
+      if (!confirm('確定刪除此筆花費？')) return;
+      state.expenses = state.expenses.filter(x => x.id !== id);
+      saveState();
+      renderExpenses();
+    }
+
+    /* Packing */
+    const PRESET_PACKING = [
+      { category: '證件與錢包', items: ['身分證', '健保卡', '護照', '駕照', '錢包／現金', '信用卡／提款卡'] },
+      { category: '3C 產品', items: ['手機充電器', '行動電源', '充電線', '耳機', '轉接頭'] },
+      { category: '衣物與配件', items: ['換洗衣物', '內衣褲', '襪子', '睡衣', '外套', '拖鞋', '遮陽帽／墨鏡'] },
+      { category: '盥洗與保養', items: ['牙刷牙膏', '洗面乳', '保養品', '防曬乳', '個人藥品', '濕紙巾／衛生紙'] },
+      { category: '其他常用', items: ['雨傘／雨衣', '水壺', '塑膠袋／收納袋', '小包包'] }
+    ];
+
+    function renderQuickPacking() {
+      const wrap = document.getElementById('quick-pack-container');
+      if (!wrap) return;
+      const existing = new Set((state.packing || []).map(p => (p.text || '').trim()));
+      wrap.innerHTML = PRESET_PACKING.map(group => `
+        <div style="margin-bottom:10px;">
+          <div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px;">${esc(group.category)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${group.items.map(item => {
+              const added = existing.has(item);
+              return `<button type="button" class="btn btn-sm ${added ? 'btn-soft' : ''}" onclick="quickAddPack('${esc(item)}','${esc(group.category)}')" ${added ? 'disabled style="opacity:0.65;cursor:default;"' : ''}>${added ? '✓ ' : '＋ '}${esc(item)}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('') + `
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openPackModal(null)">＋ 其他（自填）</button>
+        </div>
+      `;
+    }
+
+    function quickAddPack(text, category) {
+      if ((state.packing || []).some(p => (p.text || '').trim() === text)) {
+        showToast(`「${text}」已在清單中`);
+        return;
+      }
+      state.packing.push({ id: uid(), text, category, done: false });
+      saveState();
+      renderPacking();
+      showToast(`已加入「${text}」`);
+    }
+
+    function renderPacking() {
+      renderQuickPacking();
+      const total = state.packing.length;
+      const done = state.packing.filter(x => x.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('pack-progress-text').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('pack-progress-fill').style.width = pct + '%';
+
+      const list = document.getElementById('packing-list');
+      if (!total) {
+        list.innerHTML = '<div class="empty-state">目前清單是空的，點擊右上角「＋ 新增項目」開始準備行李。</div>';
+        return;
+      }
+      list.innerHTML = state.packing.map(p => `
+        <div class="pack-item ${p.done ? 'done' : ''}">
+          <label class="pack-left">
+            <input type="checkbox" class="pack-check" ${p.done ? 'checked' : ''} onchange="togglePack('${p.id}')" />
+            <span class="pack-text">${esc(p.text)} ${p.category ? `<span class="badge" style="margin-left:6px;">${esc(p.category)}</span>` : ''}</span>
+          </label>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" onclick="openPackModal('${p.id}')">編輯</button>
+            <button class="btn btn-danger btn-sm" onclick="deletePack('${p.id}')">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPackModal(id) {
+      editingPackId = id;
+      const p = id ? state.packing.find(x => x.id === id) : { text:'', category:'', done:false };
+      document.getElementById('pack-modal-title').textContent = id ? '編輯行李項目' : '新增行李項目';
+      document.getElementById('pack-text').value = p.text || '';
+      document.getElementById('pack-cat').value = p.category || '';
+      openModal('modal-pack');
+    }
+
+    function savePackItem() {
+      const text = document.getElementById('pack-text').value.trim();
+      const category = document.getElementById('pack-cat').value.trim();
+      if (!text) return;
+      if (editingPackId) {
+        const idx = state.packing.findIndex(x => x.id === editingPackId);
+        if (idx >= 0) {
+          state.packing[idx].text = text;
+          state.packing[idx].category = category;
+        }
+      } else {
+        state.packing.push({ id: uid(), text, category, done: false });
+      }
+      saveState();
+      renderPacking();
+      closeModal('modal-pack');
+    }
+
+    function togglePack(id) {
+      const p = state.packing.find(x => x.id === id);
+      if (p) p.done = !p.done;
+      saveState();
+      renderPacking();
+    }
+
+    function deletePack(id) {
+      state.packing = state.packing.filter(x => x.id !== id);
+      saveState();
+      renderPacking();
+    }
+
+    /* Share / Sync Code */
+    function encodeState(obj) {
+      const json = JSON.stringify(obj);
+      return btoa(unescape(encodeURIComponent(json)));
+    }
+    function decodeState(str) {
+      const json = decodeURIComponent(escape(atob(str.trim())));
+      return JSON.parse(json);
+    }
+    function openShareModal() {
+      document.getElementById('sync-code-export').value = encodeState(state);
+      document.getElementById('sync-code-import').value = '';
+      openModal('modal-share');
+    }
+    function copySyncCode() {
+      const el = document.getElementById('sync-code-export');
+      el.select();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(el.value).then(() => showToast('已複製同步代碼！'));
+      } else {
+        document.execCommand('copy');
+        showToast('已複製同步代碼！');
+      }
+    }
+    function importSyncCode() {
+      const raw = document.getElementById('sync-code-import').value.trim();
+      if (!raw) return;
+      try {
+        const next = decodeState(raw);
+        if (next && next.days && next.stays) {
+          state = next;
+          activeDayId = state.days[0]?.id || null;
+          saveState('已同步更新');
+          renderAll();
+          closeModal('modal-share');
+          showToast('已成功匯入旅伴內容！');
+        } else {
+          alert('同步代碼格式不正確');
+        }
+      } catch (e) {
+        alert('同步代碼無法解析，請確認是否完整複製');
+      }
+    }
+    function downloadBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'travel-handbook-backup.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const next = JSON.parse(reader.result);
+          if (next && next.days && next.stays) {
+            state = next;
+            activeDayId = state.days[0]?.id || null;
+            saveState('已從備份還原');
+            renderAll();
+            closeModal('modal-share');
+            showToast('已還原 JSON 備份！');
+          }
+        } catch (e) {
+          alert('JSON 檔案格式錯誤');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* Notifications & Reminder Loop */
+    function enableNotifications() {
+      if (!('Notification' in window)) {
+        alert('此瀏覽器不支援系統通知，建議直接使用行程卡片的「加入行事曆」。');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        const btn = document.getElementById('notif-btn');
+        if (perm === 'granted') {
+          btn.textContent = '🔔 通知已開啟';
+          showToast('已開啟行程提醒通知');
+        } else {
+          showToast('未授權通知，仍會使用網頁彈窗提醒');
+        }
+      });
+    }
+
+    function checkReminders() {
+      let fired = {};
+      try { fired = JSON.parse(localStorage.getItem(FIRED_KEY) || '{}'); } catch (e) {}
+      const now = new Date();
+
+      state.days.forEach(day => {
+        if (!day.date) return;
+        (day.items || []).forEach(it => {
+          if (!it.remind || !it.time) return;
+          const target = new Date(`${day.date}T${it.time}:00`);
+          if (isNaN(target.getTime())) return;
+          const remindAt = new Date(target.getTime() - (Number(it.remindMins) || 0) * 60000);
+          const diffMs = now.getTime() - remindAt.getTime();
+          const key = `${it.id}_${day.date}_${it.time}_${it.remindMins}`;
+          if (diffMs >= 0 && diffMs < 120000 && !fired[key]) {
+            fired[key] = true;
+            try { localStorage.setItem(FIRED_KEY, JSON.stringify(fired)); } catch (e) {}
+            triggerReminder(it);
+          }
+        });
+      });
+    }
+
+    function triggerReminder(it) {
+      const txt = formatReminderText(it);
+      document.getElementById('reminder-header-text').textContent = txt.header;
+      document.getElementById('reminder-body-text').textContent = txt.body;
+      const isBus = /公車|巴士/.test(it.transport || '');
+      document.getElementById('reminder-actions').innerHTML = `
+        <a class="btn btn-soft" target="_blank" rel="noopener" href="${esc(mapSearchUrl(it.title, it.mapUrl))}">🗺️ 在 Google Maps 開啟</a>
+        ${isBus ? `<button class="btn" onclick="closeModal('modal-reminder');jumpToBus('${esc(it.busRoute || '')}','${esc(it.title || '')}')">🚌 查詢公車即時動態</button>` : ''}
+      `;
+      openModal('modal-reminder');
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('旅遊手冊', { body: `${txt.header}\n${txt.body}` });
+        } catch (e) {}
+      }
+    }
+
+    /* PWA Manifest + Service Worker */
+    function initPWA() {
+      try {
+        const manifest = {
+          name: '旅遊手冊',
+          short_name: '旅遊手冊',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#F7F9FB',
+          theme_color: '#3B82F6',
+          icons: [
+            { src: document.getElementById('app-icon').href, sizes: '128x128', type: 'image/svg+xml' }
+          ]
+        };
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(mBlob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    }
+
+    function renderAll() {
+      renderTripHeader();
+      renderStays();
+      renderItinerary();
+      renderExpenses();
+      renderPacking();
+      updateBusPreview();
+    }
+
+    loadState();
+    initPWA();
+    renderAll();
+    if ('Notification' in window && Notification.permission === 'granted') {
+      document.getElementById('notif-btn').textContent = '🔔 通知已開啟';
+    }
+    setInterval(checkReminders, 30000);
+  </script>
+</body>
+</html>

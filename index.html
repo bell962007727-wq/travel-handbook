@@ -765,8 +765,10 @@
         <input id="day-date-input" type="date" class="form-control" />
       </div>
       <div class="form-group">
-        <label class="form-label">當日住宿</label>
-        <input id="day-stay-input" class="form-control" placeholder="選填" />
+        <label class="form-label">當日住宿（直接選「住宿」分頁已填好的飯店）</label>
+        <select id="day-stay-input" class="form-control">
+          <option value="">不指定／留空</option>
+        </select>
       </div>
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('modal-day')">取消</button>
@@ -1209,7 +1211,18 @@
       const day = getActiveDay();
       document.getElementById('day-label-input').value = day.label || '';
       document.getElementById('day-date-input').value = day.date || '';
-      document.getElementById('day-stay-input').value = day.stay || '';
+      const sel = document.getElementById('day-stay-input');
+      const stayNames = (state.stays || []).map(s => s.name && s.name.trim()).filter(Boolean);
+      const uniqueNames = [...new Set(stayNames)];
+      sel.innerHTML = '<option value="">不指定／留空</option>' +
+        uniqueNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      if (day.stay && !uniqueNames.includes(day.stay)) {
+        const opt = document.createElement('option');
+        opt.value = day.stay;
+        opt.textContent = day.stay;
+        sel.appendChild(opt);
+      }
+      sel.value = day.stay || '';
       openModal('modal-day');
     }
 

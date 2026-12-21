@@ -543,9 +543,9 @@
       <div class="section-top">
         <div>
           <h1 class="section-title">行李準備</h1>
-          <div class="muted">自由新增、編輯、勾選或刪除項目</div>
+          <div class="muted">點擊下方常用項目即可快速加入，也可按「其他（自填）」自由新增</div>
         </div>
-        <button class="btn btn-primary" onclick="openPackModal(null)">＋ 新增項目</button>
+        <button class="btn btn-primary" onclick="openPackModal(null)">＋ 其他（自填）</button>
       </div>
       <div class="card">
         <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
@@ -553,6 +553,10 @@
           <span id="pack-progress-text">0 / 0 (0%)</span>
         </div>
         <div class="progress-track"><div id="pack-progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px;">快速加入常用行李</div>
+        <div id="quick-pack-container"></div>
       </div>
       <div id="packing-list"></div>
     </section>
@@ -1498,7 +1502,48 @@
     }
 
     /* Packing */
+    const PRESET_PACKING = [
+      { category: '證件與錢包', items: ['身分證', '健保卡', '護照', '駕照', '錢包／現金', '信用卡／提款卡'] },
+      { category: '3C 產品', items: ['手機充電器', '行動電源', '充電線', '耳機', '轉接頭'] },
+      { category: '衣物與配件', items: ['換洗衣物', '內衣褲', '襪子', '睡衣', '外套', '拖鞋', '遮陽帽／墨鏡'] },
+      { category: '盥洗與保養', items: ['牙刷牙膏', '洗面乳', '保養品', '防曬乳', '個人藥品', '濕紙巾／衛生紙'] },
+      { category: '其他常用', items: ['雨傘／雨衣', '水壺', '塑膠袋／收納袋', '小包包'] }
+    ];
+
+    function renderQuickPacking() {
+      const wrap = document.getElementById('quick-pack-container');
+      if (!wrap) return;
+      const existing = new Set((state.packing || []).map(p => (p.text || '').trim()));
+      wrap.innerHTML = PRESET_PACKING.map(group => `
+        <div style="margin-bottom:10px;">
+          <div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px;">${esc(group.category)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${group.items.map(item => {
+              const added = existing.has(item);
+              return `<button type="button" class="btn btn-sm ${added ? 'btn-soft' : ''}" onclick="quickAddPack('${esc(item)}','${esc(group.category)}')" ${added ? 'disabled style="opacity:0.65;cursor:default;"' : ''}>${added ? '✓ ' : '＋ '}${esc(item)}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('') + `
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openPackModal(null)">＋ 其他（自填）</button>
+        </div>
+      `;
+    }
+
+    function quickAddPack(text, category) {
+      if ((state.packing || []).some(p => (p.text || '').trim() === text)) {
+        showToast(`「${text}」已在清單中`);
+        return;
+      }
+      state.packing.push({ id: uid(), text, category, done: false });
+      saveState();
+      renderPacking();
+      showToast(`已加入「${text}」`);
+    }
+
     function renderPacking() {
+      renderQuickPacking();
       const total = state.packing.length;
       const done = state.packing.filter(x => x.done).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
